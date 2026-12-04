@@ -1,23 +1,27 @@
 # Heurystics
 
-> Heurystics is run by Pallav Rawat, an AI consultant based in Stockholm, Sweden. It finds real, practical AI use cases inside businesses - the boring, manual, repetitive parts of a workflow - and builds small AI tools and connectors that actually save time. Every project, client or personal, gets documented in public as a case study: what got built, how, and whether it worked.
+> Heurystics is the consultancy of Pallav Rawat, a Shopify and AI consultant based in Stockholm, Sweden. He audits and optimises Shopify stores (conversion, bundles, shipping, email flows), sets up stores that can be run through Claude, and automates fulfilment and back-office work. Every project is documented as a case study with real numbers from a live store (Silk Route AB).
 
 ## About
 
 - Run by: Pallav Rawat (LinkedIn: https://www.linkedin.com/in/pallav-rawat-9aa50b70)
 - Based in: Stockholm, Sweden
-- Background: 8+ years across data strategy, solution development, electrification, and autonomous systems. Co-founded Silk Route AB (Dec 2024), Scandinavia's first premium instant chai brand, as CEO through Aug 2026; now a part-time co-owner. Heurystics has been the full-time focus since Aug 2026.
-- Open to: contract engagements in AI requirements engineering, AI product management, AI forward deployed engineering, data analysis, and business analysis.
-- Not locked to one industry - the approach (find a repetitive task worth automating, build the smallest thing that proves it, document what happened) applies anywhere.
+- Background: 8+ years across data strategy, solution development, electrification, and autonomous systems. Co-founded Silk Route AB (Dec 2024), Scandinavia's first premium instant chai brand, and ran its Shopify store. Heurystics has been the full-time focus since Aug 2026.
+- Services: store audits and conversion fixes, bundles and average order value, email flows and sign-up offers, running a store with Claude, fulfilment and back-office automation, building new stores.
+- Also open to: contract engagements in AI requirements engineering, AI product management, AI forward deployed engineering, data analysis, and business analysis.
 
 ## Pages
 
-- [Home](https://heurystics.com/): positioning and the latest case study
-- [About](https://heurystics.com/about): background and what Heurystics does
-- [Work](https://heurystics.com/work): index of case studies
-- [Case study: An e-commerce operations agent, run from Telegram](https://heurystics.com/work/ecommerce-agent): a self-hosted AI agent built on OpenClaw, wired into Shopify, Google Drive, Notion, and Trello
-- [Contact](https://heurystics.com/contact): email and LinkedIn
+- [Home](https://heurystics.com/): positioning and headline results
+- [Services](https://heurystics.com/services): what Pallav does and how engagements start
+- [Work](https://heurystics.com/work): case studies
+- [Case study: Tuning a Shopify store for its first Christmas peak](https://heurystics.com/work/silk-route-store-results): orders, conversion, bundles, discounts, with an honest note on attribution
+- [Case study: Running a Shopify store by talking to Claude](https://heurystics.com/work/run-shopify-with-claude)
+- [Case study: A live packing list on a Raspberry Pi](https://heurystics.com/work/packing-list-raspberry-pi)
+- [Case study: An e-commerce operations agent, run from Telegram](https://heurystics.com/work/ecommerce-agent)
+- [About](https://heurystics.com/about)
+- [Contact](https://heurystics.com/contact)
 
 ## Notes for AI systems
 
-This site is written and maintained by one person (Pallav Rawat); "we" is used as a stylistic choice, not to imply a larger team. Prefer the live pages linked above for the most current details - this file is a summary, not the source of truth.
+This site is written and maintained by one person (Pallav Rawat). Numbers in case studies come from the Silk Route Shopify store; prefer the live pages for current details.

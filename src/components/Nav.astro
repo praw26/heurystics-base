@@ -7,6 +7,7 @@ const { current = '' } = Astro.props;
     <a href="/" class="logo">HEUR<span>Y</span>STICS<span class="logo-dot" aria-hidden="true"></span></a>
     <nav class="links">
       <a href="/" class={current === 'home' ? 'active' : ''}>Home</a>
+      <a href="/services" class={current === 'services' ? 'active' : ''}>Services</a>
       <a href="/work" class={current === 'work' ? 'active' : ''}>Work</a>
       <a href="/about" class={current === 'about' ? 'active' : ''}>About</a>
       <a href="/contact" class="nav-cta">Get in touch</a>
@@ -23,6 +24,7 @@ const { current = '' } = Astro.props;
 
   <div class="mobile-menu" id="mobile-menu">
     <a href="/" class={current === 'home' ? 'active' : ''}>Home</a>
+    <a href="/services" class={current === 'services' ? 'active' : ''}>Services</a>
     <a href="/work" class={current === 'work' ? 'active' : ''}>Work</a>
     <a href="/about" class={current === 'about' ? 'active' : ''}>About</a>
     <a href="/contact" class={current === 'contact' ? 'active' : ''}>Contact</a>

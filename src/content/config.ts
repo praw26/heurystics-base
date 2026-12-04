@@ -12,7 +12,9 @@ const caseStudies = defineCollection({
     videoUrl: z.string().optional(),
     links: z.array(z.object({ label: z.string(), url: z.string() })).optional(),
     publishDate: z.date(),
-    tags: z.array(z.string()).optional()
+    tags: z.array(z.string()).optional(),
+    category: z.string().optional(),
+    order: z.number().optional()
   })
 });
 

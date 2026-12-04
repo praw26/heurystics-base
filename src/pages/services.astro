@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const services = [
+  { tag: '01', title: 'Store audit and conversion fixes', body: "I go through your funnel numbers and session replays, find where visitors drop off, and fix the biggest leaks first: product pages, cart, shipping messaging, scripts that break checkout.", proof: 'Silk Route: conversion from 1.4% to 5.2% (Sep to Nov 2026)', href: '/work/silk-route-store-results' },
+  { tag: '02', title: 'Bundles, pricing and average order value', body: "Bundle structure, sale tags, free-shipping thresholds and cart messaging that lift what each customer buys, without training them to wait for discounts.", proof: 'Silk Route: bundles are ~42% of net product sales', href: '/work/silk-route-store-results' },
+  { tag: '03', title: 'Email flows and sign-up offers', body: "Welcome series, abandoned-checkout emails, pop-up offers with the right minimum order, and flows that branch by customer language.", proof: 'Silk Route: sign-up offer, welcome and abandoned-checkout flows', href: '/work/silk-route-store-results' },
+  { tag: '04', title: 'Run your store with Claude', body: "A scoped Shopify app plus a Claude connector, so products, discounts, translations, Markets and policies can be changed in plain English.", proof: 'In daily use on silkroute.se', href: '/work/run-shopify-with-claude' },
+  { tag: '05', title: 'Fulfilment and back-office automation', body: "Packing screens, shipping-label flows, order briefs and agents that connect Shopify to Drive, Notion and chat.", proof: 'Live packing list on a Raspberry Pi, and a Telegram operations agent', href: '/work/packing-list-raspberry-pi' },
+  { tag: '06', title: 'A new store, built from scratch', body: "Theme, products, markets, languages, email and the automation behind it, set up with AI so it's ready to sell in weeks instead of months.", proof: 'Silk Route runs in four languages and several markets', href: '/work' },
+];
+
+const formats = [
+  { name: 'Store audit', detail: 'A fixed-scope review with a prioritised list of fixes and the numbers behind each.' },
+  { name: 'Toolkit', detail: 'One automation or fix, built and handed over. Priced per job.' },
+  { name: 'Full build or retainer', detail: 'A whole store, or ongoing optimisation with monthly reporting.' },
+];
+---
+<Layout title="Services — Pallav Rawat, Shopify + AI" description="Shopify store audits, conversion and email optimisation, Claude-operated stores and fulfilment automation, from a Stockholm-based consultant." current="services">
+  <section class="page-head wrap" style="border-top:none;">
+    <div class="section-label">// services</div>
+    <h1 class="page-title">Shopify, tuned and automated with AI.</h1>
+    <p class="lead">I run a live Shopify store myself, so everything here has been tried on a real one first.</p>
+  </section>
+
+  <section style="border-top:none; padding-top:0;">
+    <div class="wrap">
+      <div class="svc-grid">
+        {services.map((s) => (
+          <a href={s.href} class="svc">
+            <div class="svc-tag">{s.tag}</div>
+            <h2>{s.title}</h2>
+            <p>{s.body}</p>
+            <div class="svc-proof">{s.proof}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-label">// how we work</div>
+      <h2 class="section-head">Three ways to start.</h2>
+      <div class="fmt-grid">
+        {formats.map((f) => (
+          <div class="fmt"><h3>{f.name}</h3><p>{f.detail}</p></div>
+        ))}
+      </div>
+      <p class="section-body" style="margin-top:24px;">Not sure which fits? A free 30-minute store review is the usual first step.</p>
+      <a href="/contact" class="btn-primary">Book a free store review</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-head { padding-top: 64px; padding-bottom: 40px; }
+  h1.page-title { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 5vw, 44px); max-width: 20ch; margin: 0 0 18px; }
+  p.lead { color: var(--text-muted); font-size: 18px; max-width: 54ch; margin: 0; }
+  .svc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .svc { background: var(--panel); padding: 28px 28px 24px; text-decoration: none; display: block; transition: background .15s ease; }
+  .svc:hover { background: var(--panel-2); }
+  .svc-tag { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 12px; }
+  .svc h2 { font-family: var(--display); font-size: 20px; font-weight: 600; margin: 0 0 10px; color: var(--text); }
+  .svc p { color: var(--text-muted); font-size: 15px; margin: 0 0 16px; }
+  .svc-proof { font-family: var(--mono); font-size: 12px; color: var(--text-dim); border-top: 1px solid var(--border); padding-top: 12px; }
+  .fmt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .fmt { border: 1px solid var(--border); border-radius: 8px; background: var(--panel); padding: 22px; }
+  .fmt h3 { font-family: var(--display); font-size: 17px; margin: 0 0 8px; }
+  .fmt p { color: var(--text-muted); font-size: 14.5px; margin: 0; }
+  @media (max-width: 760px) { .svc-grid, .fmt-grid { grid-template-columns: 1fr; } }
+</style>

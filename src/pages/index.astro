@@ -5,48 +5,48 @@ import { getCollection } from 'astro:content';
 const caseStudies = (await getCollection('case-studies')).sort(
   (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
 );
-const featured = caseStudies[0];
+const featured = caseStudies.find((c) => c.data.order === 1) ?? caseStudies[0];
 
 const areas = [
   {
-    tag: '01 — Finding the use case',
-    situation: "You know AI should help somewhere. Nobody can tell you where.",
-    body: "We map how the work actually runs today, then shortlist the steps worth automating — and say plainly which ones aren't.",
-    roles: 'Business analysis · AI requirements',
+    tag: '01 — Store audit & conversion',
+    situation: "Visitors arrive. Too few of them buy.",
+    body: "Funnel numbers and session replays show where people drop off. I fix the biggest leaks first and measure each change.",
+    roles: 'Conversion · Bundles · Shipping · Email flows',
   },
   {
-    tag: '02 — Requirements & scoping',
-    situation: "You have the idea. Turning it into something buildable is the hard part.",
-    body: "Written requirements, clear boundaries on where the model decides and where a person does, and success criteria you can test against before anyone commits budget.",
-    roles: 'AI requirements engineering · Product management',
+    tag: '02 — Run it with Claude',
+    situation: "Every small store change eats a slice of your week.",
+    body: "A scoped Shopify app and a Claude connector: products, discounts, translations, Markets and policies changed in plain English.",
+    roles: 'Claude · Shopify Admin API',
   },
   {
-    tag: '03 — Agents & automation',
-    situation: "The same manual task, every day, across four different tools.",
-    body: "A working agent wired into the systems your team already uses — running unattended, not a demo in a chat window.",
-    roles: 'Forward deployed engineering',
+    tag: '03 — Fulfilment & back office',
+    situation: "Packing, labels and reporting done by hand, every day.",
+    body: "Packing screens, order briefs and agents wired into Shopify, Drive and Notion, running without a dashboard to babysit.",
+    roles: 'Automation · Raspberry Pi · OpenClaw',
   },
   {
-    tag: '04 — Data you can act on',
-    situation: "You have the data. You don't have the answer.",
-    body: "Analysis, reporting, and the plumbing underneath it — so the numbers people keep asking for stop taking three days to produce.",
-    roles: 'Data analysis · Business analysis',
+    tag: '04 — A new store, from scratch',
+    situation: "You need a store that is ready to sell, not a six-month project.",
+    body: "Theme, products, languages, markets, email and automation built with AI, so you launch in weeks and keep control after.",
+    roles: 'Shopify build · Markets · Email',
   },
 ];
 ---
-<Layout title="Heurystics — AI Deployment, now and for real" current="home">
+<Layout title="Pallav Rawat — Shopify + AI consultant | Heurystics" current="home">
   <section class="hero wrap">
     <div class="status-row">
       <span class="dot"></span>
       OPERATOR STATUS: ACTIVE // STOCKHOLM, SE
     </div>
-    <h1 class="hero-head">AI deployment. Now and for
-      <span class="squiggle-word">real<svg class="squiggle" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2,8 Q17,1 32,8 T62,8 T92,8 T122,8 T152,8 T182,8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span>.
+    <h1 class="hero-head">Shopify + AI. Stores that sell, and run
+      <span class="squiggle-word">themselves<svg class="squiggle" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2,8 Q17,1 32,8 T62,8 T92,8 T122,8 T152,8 T182,8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span>.
     </h1>
-    <p class="hero-sub">Your team is repeating work a system should be handling. We find what's actually worth automating, then build it — running in production, not sitting in a slide deck.</p>
+    <p class="hero-sub">I'm Pallav, a Shopify and AI consultant in Stockholm. I fix conversion, lift order value and automate the daily work of running an online store, and I've done it on my own live store first.</p>
     <div class="hero-ctas">
-      <a href="/contact" class="btn-primary">Find your first use case</a>
-      <a href="/work" class="btn-ghost">See the work</a>
+      <a href="/contact" class="btn-primary">Book a free store review</a>
+      <a href="/work" class="btn-ghost">See the results</a>
     </div>
 
     <div class="log-wrap">
@@ -66,11 +66,24 @@ const areas = [
     </div>
   </section>
 
+  {featured?.data.stats && (
+    <section class="results-strip">
+      <div class="wrap">
+        <div class="section-label">// results from a live store</div>
+        <div class="results-row">
+          {featured.data.stats.map((st) => (
+            <div class="result"><div class="rn">{st.value}</div><div class="rl">{st.label}</div></div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <section id="areas">
     <div class="wrap">
       <div class="section-label">// where we help</div>
       <h2 class="section-head">Four ways this usually starts.</h2>
-      <p class="section-body">You don't need to know which one you need — working that out is normally the first conversation.</p>
+      <p class="section-body">You don't need to know which one you need. A short store review usually settles it.</p>
       <div class="area-grid">
         {areas.map((a) => (
           <div class="area">
@@ -88,7 +101,7 @@ const areas = [
     <section id="case-teaser">
       <div class="wrap">
         <div class="section-label">// exhibit A</div>
-        <h2 class="section-head">We ran this on our own company first. Seemed only fair.</h2>
+        <h2 class="section-head">The proof is my own store first.</h2>
         <div class="case-card">
           <span class="case-tag">CASE STUDY</span>
           <h3>{featured.data.title}</h3>
@@ -102,19 +115,25 @@ const areas = [
   <section id="contact-cta" class="cta">
     <div class="wrap">
       <div class="cta-box">
-        <h2>Got a process worth automating?</h2>
-        <p>30 minutes. No deck, no commitment — just a look at where the time is going and whether AI is actually the answer. Sometimes it isn't, and we'll say so.</p>
+        <h2>Want a second pair of eyes on your store?</h2>
+        <p>30 minutes, no deck and no commitment. We look at your numbers and your store, and I tell you what I'd fix first.</p>
         <div class="cta-action">
-          <a href="/contact" class="btn-primary">Get in touch</a>
+          <a href="/contact" class="btn-primary">Book a free store review</a>
           <img src="/images/hand-point.png" alt="" aria-hidden="true" class="cta-hand" width="130" height="65" loading="lazy" />
         </div>
-        <p class="cta-ps">P.S. — if there's no real use case, you'll know in the first five minutes. That's the whole pitch.</p>
+        <p class="cta-ps">P.S. If your store is already fine, I'll say so in the first five minutes.</p>
       </div>
     </div>
   </section>
 </Layout>
 
 <style>
+  .results-strip { padding: 40px 0; }
+  .results-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .result { background: var(--panel); padding: 24px 22px; }
+  .rn { font-family: var(--display); font-size: clamp(24px, 3.4vw, 34px); font-weight: 600; color: var(--accent); }
+  .rl { font-family: var(--mono); font-size: 12px; color: var(--text-dim); margin-top: 6px; }
+  @media (max-width: 680px) { .results-row { grid-template-columns: 1fr; } }
   section.hero { padding-top: 52px; padding-bottom: 64px; border-top: none; }
   @media (max-width: 640px) { section.hero { padding-top: 32px; } }
   .status-row { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12.5px; color: var(--text-dim); margin-bottom: 28px; }

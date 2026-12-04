@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
 // Static pages. Add new top-level pages here.
-const staticPaths = ['/', '/about', '/work', '/contact'];
+const staticPaths = ['/', '/services', '/about', '/work', '/contact'];
 
 export const GET: APIRoute = async ({ site }) => {
   const base = (site?.toString() ?? 'https://heurystics.com/').replace(/\/$/, '');

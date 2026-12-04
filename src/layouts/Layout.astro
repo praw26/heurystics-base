@@ -9,7 +9,7 @@ interface Props {
   current?: string;
 }
 
-const { title, description = 'AI Deployment — find use cases and deploy AI in your business, now and for real.', current = '' } = Astro.props;
+const { title, description = 'Pallav Rawat — Shopify and AI consultant in Stockholm. Store audits, conversion and email optimisation, Claude-operated stores and fulfilment automation.', current = '' } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, 'https://heurystics.com');
 const ogImage = new URL('/images/og-image.png', 'https://heurystics.com').toString();
@@ -23,7 +23,7 @@ const structuredData = {
       name: 'Pallav Rawat',
       url: 'https://heurystics.com/about',
       image: 'https://heurystics.com/images/pallav.jpg',
-      jobTitle: 'AI Consultant',
+      jobTitle: 'Shopify and AI Consultant',
       worksFor: { '@id': 'https://heurystics.com/#organization' },
       sameAs: ['https://www.linkedin.com/in/pallav-rawat-9aa50b70'],
     },
@@ -35,7 +35,7 @@ const structuredData = {
       founder: { '@id': 'https://heurystics.com/#person' },
       areaServed: 'Worldwide',
       address: { '@type': 'PostalAddress', addressLocality: 'Stockholm', addressCountry: 'SE' },
-      description: 'AI deployment consultancy — finding real use cases and building small AI tools and connectors that save time.',
+      description: 'Shopify and AI consultancy: store optimisation, email flows, Claude-operated stores and fulfilment automation.',
       email: 'hello@heurystics.com',
     },
   ],
