@@ -7,43 +7,47 @@ const caseStudies = (await getCollection('case-studies')).sort(
 );
 const featured = caseStudies.find((c) => c.data.order === 1) ?? caseStudies[0];
 
+// ev: 'measured' = before/after numbers exist; 'use' = in daily use, time saved not measured yet.
 const areas = [
   {
-    tag: '01 — Store audit & conversion',
+    ev: 'measured',
+    tag: '01 — Find where shoppers drop off',
     situation: "Visitors arrive. Too few of them buy.",
-    body: "Funnel numbers and session replays show where people drop off. I fix the biggest leaks first and measure each change.",
-    roles: 'Conversion · Bundles · Shipping · Email flows',
+    body: "Funnel numbers and session replays show where people leave. I rank the leaks by likely impact and fix the biggest first, measuring each change.",
+    proof: "On my store: only 16% of homepage visitors viewed a product, and sessions with a JavaScript error (about 10% of all) reached checkout at 1.8% against 4.9%.",
   },
   {
-    tag: '02 — Run it with Claude',
+    ev: 'measured',
+    tag: '02 — Lift what each order is worth',
+    situation: "Customers buy one cheap item and stop.",
+    body: "Bundles, a sale tag on the product card, shipping shown before checkout, and a sign-up offer with a minimum order, so each customer buys more without a discount habit.",
+    proof: "On my store: bundles sell at 235–273 kr a unit against about 90–113 kr for a single pack, and make up about 42% of net product sales.",
+  },
+  {
+    ev: 'use',
+    tag: '03 — Change your store by asking',
     situation: "Every small store change eats a slice of your week.",
-    body: "A scoped Shopify app and a Claude connector: products, discounts, translations, Markets and policies changed in plain English.",
-    roles: 'Claude · Shopify Admin API',
+    body: "A scoped Shopify app and a Claude connector: products, discounts, translations, Markets and policies changed in plain English, with edits to live content reviewed first.",
+    proof: "In daily use on a four-language store. Time saved isn't measured yet, so no number is claimed.",
   },
   {
-    tag: '03 — Fulfilment & back office',
-    situation: "Packing, labels and reporting done by hand, every day.",
-    body: "Packing screens, order briefs and agents wired into Shopify, Drive and Notion, running without a dashboard to babysit.",
-    roles: 'Automation · Raspberry Pi · OpenClaw',
-  },
-  {
-    tag: '04 — A new store, from scratch',
-    situation: "You need a store that is ready to sell, not a six-month project.",
-    body: "Theme, products, languages, markets, email and automation built with AI, so you launch in weeks and keep control after.",
-    roles: 'Shopify build · Markets · Email',
+    ev: 'use',
+    tag: '04 — Take packing off your plate',
+    situation: "Packing means re-reading the order list and guessing the box.",
+    body: "A live pick-and-pack screen on the Shopify API: bundles unpacked into packets, a running still-to-pick total, and box size by colour.",
+    proof: "In daily use at Silk Route, syncing every 30 seconds with no customer names on screen. Time per order isn't measured yet.",
   },
 ];
 ---
-<Layout title="Pallav Rawat — Shopify + AI consultant | Heurystics" current="home">
+<Layout title="Shopify conversion audits and automation — Pallav Rawat | Heurystics" current="home">
   <section class="hero wrap">
     <div class="status-row">
       <span class="dot"></span>
-      OPERATOR STATUS: ACTIVE // STOCKHOLM, SE
+      FOR SMALL SHOPIFY STORES // STOCKHOLM, SE
     </div>
-    <h1 class="hero-head">Shopify + AI. Stores that sell, and run
-      <span class="squiggle-word">themselves<svg class="squiggle" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2,8 Q17,1 32,8 T62,8 T92,8 T122,8 T152,8 T182,8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span>.
+    <h1 class="hero-head">More <span class="squiggle-word">orders<svg class="squiggle" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2,8 Q17,1 32,8 T62,8 T92,8 T122,8 T152,8 T182,8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span> from the visitors you already have.
     </h1>
-    <p class="hero-sub">I'm Pallav, a Shopify and AI consultant in Stockholm. I fix conversion, lift order value and automate the daily work of running an online store, and I've done it on my own live store first.</p>
+    <p class="hero-sub">Shoppers land on your store and leave. I find where, fix it, and automate the admin that eats your week. Tried on my own live store first, with the numbers shown.</p>
     <div class="hero-ctas">
       <a href="/contact" class="btn-primary">Book a free store review</a>
       <a href="/work" class="btn-ghost">See the results</a>
@@ -53,7 +57,7 @@ const areas = [
       <div class="badge-sticker">No fluff.<br>No deck.<br>Just results.</div>
       <div class="log-panel">
         <div class="log-bar">
-          <span>#silk-route-ops <span class="chip">· live agent</span></span>
+          <span>#silk-route-ops <span class="chip">· sample session</span></span>
           <span>telegram // openclaw</span>
         </div>
         <div class="log-body">
@@ -69,28 +73,32 @@ const areas = [
   {featured?.data.stats && (
     <section class="results-strip">
       <div class="wrap">
-        <div class="section-label">// results from a live store</div>
+        <div class="section-label">// proof: my own store, Sep to Nov 2026</div>
         <div class="results-row">
           {featured.data.stats.map((st) => (
             <div class="result"><div class="rn">{st.value}</div><div class="rl">{st.label}</div></div>
           ))}
         </div>
+        <p class="results-note">This window includes a Christmas peak and paid social, and many changes went live in the same weeks, so no single fix gets credit for a precise share. <a href={`/work/${featured.slug}#the-honest-note-on-attribution`}>How to read these numbers</a>.</p>
       </div>
     </section>
   )}
 
   <section id="areas">
     <div class="wrap">
-      <div class="section-label">// where we help</div>
+      <div class="section-label">// where I help</div>
       <h2 class="section-head">Four ways this usually starts.</h2>
-      <p class="section-body">You don't need to know which one you need. A short store review usually settles it.</p>
+      <p class="section-body">Each one is labelled by how strong the evidence is. You don't need to know which you need: a short store review usually settles it.</p>
       <div class="area-grid">
         {areas.map((a) => (
           <div class="area">
-            <div class="area-tag">{a.tag}</div>
+            <div class="area-top">
+              <div class="area-tag">{a.tag}</div>
+              <span class={`ev ${a.ev}`}>{a.ev === 'measured' ? 'Measured' : 'In daily use'}</span>
+            </div>
             <h3>{a.situation}</h3>
             <p>{a.body}</p>
-            <div class="area-roles">{a.roles}</div>
+            <div class="area-proof">{a.proof}</div>
           </div>
         ))}
       </div>
@@ -116,7 +124,7 @@ const areas = [
     <div class="wrap">
       <div class="cta-box">
         <h2>Want a second pair of eyes on your store?</h2>
-        <p>30 minutes, no deck and no commitment. We look at your numbers and your store, and I tell you what I'd fix first.</p>
+        <p>30 minutes, no deck and no commitment. Bring your store address; I'll go through it with you and tell you what I'd fix first.</p>
         <div class="cta-action">
           <a href="/contact" class="btn-primary">Book a free store review</a>
           <img src="/images/hand-point.png" alt="" aria-hidden="true" class="cta-hand" width="130" height="65" loading="lazy" />
@@ -133,12 +141,14 @@ const areas = [
   .result { background: var(--panel); padding: 24px 22px; }
   .rn { font-family: var(--display); font-size: clamp(24px, 3.4vw, 34px); font-weight: 600; color: var(--accent); }
   .rl { font-family: var(--mono); font-size: 12px; color: var(--text-dim); margin-top: 6px; }
+  .results-note { margin: 14px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--text-muted); max-width: 70ch; }
+  .results-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
   @media (max-width: 680px) { .results-row { grid-template-columns: 1fr; } }
   section.hero { padding-top: 52px; padding-bottom: 64px; border-top: none; }
   @media (max-width: 640px) { section.hero { padding-top: 32px; } }
   .status-row { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12.5px; color: var(--text-dim); margin-bottom: 28px; }
   .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(65,105,225,0.15); }
-  h1.hero-head { font-family: var(--display); font-weight: 600; font-size: clamp(34px, 6vw, 58px); line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 26px; max-width: 14ch; }
+  h1.hero-head { font-family: var(--display); font-weight: 600; font-size: clamp(34px, 6vw, 58px); line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 26px; max-width: 17ch; }
   .squiggle-word { position: relative; display: inline-block; color: var(--accent); }
   .squiggle { position: absolute; left: 1px; right: 1px; bottom: -0.14em; width: calc(100% - 2px); height: 0.16em; color: var(--accent); }
   p.hero-sub { font-size: 18px; color: var(--text-muted); max-width: 46ch; margin: 0 0 36px; }
@@ -164,10 +174,14 @@ const areas = [
 
   .area-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 40px; border-radius: 8px; overflow: hidden; }
   .area { background: var(--panel); padding: 30px 28px; display: flex; flex-direction: column; }
-  .area-tag { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin-bottom: 16px; }
+  .area-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+  .area-tag { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); }
+  .ev { flex-shrink: 0; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
+  .ev.measured { color: var(--accent); border-color: var(--accent-dim); background: rgba(65,105,225,0.06); }
+  .ev.use { color: var(--text-muted); background: var(--panel-2); }
   .area h3 { font-family: var(--display); font-size: 18.5px; font-weight: 600; line-height: 1.35; margin: 0 0 12px; }
   .area p { color: var(--text-muted); font-size: 14.5px; line-height: 1.65; margin: 0 0 22px; }
-  .area-roles { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 11.5px; color: var(--accent); }
+  .area-proof { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); font-size: 13px; line-height: 1.55; color: var(--text); }
   @media (max-width: 680px) { .area-grid { grid-template-columns: 1fr; } }
 
   .case-card { margin-top: 36px; border: 1px solid var(--border); border-radius: 6px; background: linear-gradient(180deg, var(--panel-2), var(--panel)); padding: 30px; }

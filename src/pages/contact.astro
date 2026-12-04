@@ -1,11 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
 ---
-<Layout title="Contact — Heurystics" current="contact">
+<Layout title="Book a free Shopify store review | Heurystics" description="A free 30-minute review of your Shopify store: no deck, no commitment. Email your store address and the one thing you most want fixed." current="contact">
   <section class="contact-main wrap" style="border-top:none;">
-    <div class="section-label">// get in touch</div>
-    <h1 class="page-title">Got a process worth automating?</h1>
-    <p class="lead">30 minutes. No deck, no commitment — just a look at where the time is going and whether AI is actually the answer.</p>
+    <div class="section-label">// free store review</div>
+    <h1 class="page-title">A second pair of eyes on your store.</h1>
+    <p class="lead">30 minutes, no deck, no commitment. I go through your store with you and tell you what I'd fix first. If it's already in good shape, I'll say so.</p>
+
+    <a class="btn-primary ask" href="mailto:hello@heurystics.com?subject=Free%20store%20review&body=Store%20address%3A%0A%0AThe%20one%20thing%20I%20most%20want%20fixed%3A%0A%0ARough%20monthly%20visitors%2C%20if%20you%20know%3A%0A">Email for a free store review</a>
+    <p class="ask-note">Include your store address and the one thing you most want fixed. I'll reply with a time.</p>
 
     <div class="contact-card">
       <div class="contact-row"><span class="k">EMAIL</span><a href="mailto:hello@heurystics.com" class="v">hello@heurystics.com</a></div>
@@ -18,7 +21,9 @@ import Layout from '../layouts/Layout.astro';
 <style>
   .contact-main { padding-top: 96px; padding-bottom: 96px; }
   h1.page-title { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 5vw, 44px); max-width: 16ch; margin: 18px 0; }
-  p.lead { color: var(--text-muted); font-size: 17px; max-width: 50ch; margin: 0 0 40px; }
+  p.lead { color: var(--text-muted); font-size: 17px; max-width: 52ch; margin: 0 0 28px; }
+  .ask { margin-bottom: 14px; }
+  .ask-note { font-size: 13.5px; color: var(--text-muted); max-width: 52ch; margin: 0 0 44px; }
 
   .contact-card { border: 1px solid var(--border); border-radius: 8px; background: var(--panel); padding: 36px; max-width: 480px; }
   .contact-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-top: 1px solid var(--border); }

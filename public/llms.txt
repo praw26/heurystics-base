@@ -1,6 +1,6 @@
 # Heurystics
 
-> Heurystics is the consultancy of Pallav Rawat, a Shopify and AI consultant based in Stockholm, Sweden. He audits and optimises Shopify stores (conversion, bundles, shipping, email flows), sets up stores that can be run through Claude, and automates fulfilment and back-office work. Every project is documented as a case study with real numbers from a live store (Silk Route AB).
+> Heurystics is the consultancy of Pallav Rawat, based in Stockholm, Sweden. It helps small Shopify stores sell more and spend less time on admin: finding where shoppers drop off and fixing it (conversion, bundles, shipping, email flows), setting up stores that can be changed by asking Claude, and automating work such as packing. Every project is documented as a case study with real numbers from a live store (Silk Route AB, which Pallav co-founded and runs), including a note on what those numbers do not prove.
 
 ## About
 
